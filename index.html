@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Youssef Mazini – backend and AI engineering student</title>
+    <meta
+      name="description"
+      content="Youssef Mazini, software engineering student at 1337 (42 Network). Backend systems, LLM-powered tools and DevOps projects. Looking for an internship in Morocco or remote."
+    />
+    <meta name="theme-color" content="#F2F4F8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B3CE6'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EY%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --paper: #f2f4f8;
+        --surface: #fff;
+        --ink: #101a33;
+        --muted: #526079;
+        --rule: #d3dae6;
+        --blue: #2b3ce6;
+        --sun: #f4b400;
+        --r: 10px;
+        --head: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+        --body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --paper: #0d1324;
+          --surface: #141c33;
+          --ink: #e9edf8;
+          --muted: #9ba7c0;
+          --rule: #263050;
+          --blue: #8e9bff;
+        }
+      }
+      :root[data-theme="dark"] {
+        --paper: #0d1324;
+        --surface: #141c33;
+        --ink: #e9edf8;
+        --muted: #9ba7c0;
+        --rule: #263050;
+        --blue: #8e9bff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 1.0625rem/1.65 var(--body);
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 3px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 4vw, 2rem);
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+        background: var(--surface);
+        padding: 0.5rem 1rem;
+        z-index: 9;
+      }
+      header .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        padding-top: 1.25rem;
+      }
+      .brand {
+        font: 800 1.15rem var(--head);
+        color: var(--ink);
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        align-items: center;
+      }
+      nav a {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      nav a:hover {
+        color: var(--blue);
+      }
+      #theme {
+        font: 500 0.9rem var(--body);
+        color: var(--ink);
+        background: none;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.3rem 0.7rem;
+        cursor: pointer;
+      }
+      .hero {
+        display: grid;
+        gap: 2.5rem;
+        padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4rem);
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (min-width: 900px) {
+        .hero {
+          grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+          align-items: end;
+        }
+      }
+      h1 {
+        font: 800 clamp(2.4rem, 6.2vw, 4.6rem)/1.03 var(--head);
+        letter-spacing: -0.025em;
+        margin: 0 0 1.25rem;
+        max-width: 16ch;
+        text-wrap: balance;
+      }
+      .lede {
+        max-width: 56ch;
+        color: var(--muted);
+        margin: 0 0 1.25rem;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 500;
+        margin: 0 0 1.5rem;
+      }
+      .status::before {
+        content: "";
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--sun);
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.7rem 1.25rem;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 2px solid var(--blue);
+      }
+      .btn.main {
+        background: var(--blue);
+        color: #fff;
+      }
+      :root[data-theme="dark"] .btn.main {
+        color: #0d1324;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .btn.main {
+          color: #0d1324;
+        }
+      }
+      .proof {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 0 1.25rem;
+        border-left: 3px solid var(--blue);
+        display: grid;
+        gap: 1.1rem;
+      }
+      .proof b {
+        display: block;
+        font: 600 1.05rem var(--head);
+      }
+      .proof span {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero [data-in] {
+          opacity: 0;
+          transform: translateY(10px);
+          animation: in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+          animation-delay: calc(var(--i) * 90ms + 80ms);
+        }
+        @keyframes in {
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        .js [role="tabpanel"]:not([hidden]) {
+          animation: swap 0.25s ease;
+        }
+        @keyframes swap {
+          from {
+            opacity: 0.3;
+          }
+        }
+      }
+      .block {
+        display: grid;
+        gap: 1.5rem 2.5rem;
+        padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+        border-top: 1px solid var(--rule);
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (min-width: 900px) {
+        .block {
+          grid-template-columns: 200px minmax(0, 1fr);
+        }
+        .block > h2 {
+          position: sticky;
+          top: 1rem;
+          align-self: start;
+        }
+      }
+      h2 {
+        font: 800 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--head);
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      h3 {
+        font: 600 1.35rem/1.2 var(--head);
+        margin: 0 0 0.5rem;
+      }
+      h4 {
+        font: 600 1rem var(--head);
+        margin: 1.5rem 0 0.25rem;
+      }
+      p {
+        margin: 0 0 1rem;
+        max-width: 68ch;
+      }
+      ul {
+        padding-left: 1.2rem;
+      }
+      li {
+        margin: 0.25rem 0;
+      }
+      .tools {
+        display: grid;
+        gap: 0.5rem;
+        margin: 0;
+      }
+      .tools div {
+        display: grid;
+        grid-template-columns: 8rem 1fr;
+        gap: 1rem;
+      }
+      .tools dt {
+        font-weight: 600;
+      }
+      .tools dd {
+        margin: 0;
+        color: var(--muted);
+      }
+      .insp {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (min-width: 800px) {
+        .insp {
+          grid-template-columns: 240px minmax(0, 1fr);
+        }
+      }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      html:not(.js) .list {
+        display: none;
+      }
+      .list button {
+        font: inherit;
+        color: var(--ink);
+        text-align: left;
+        background: none;
+        border: 0;
+        border-left: 3px solid transparent;
+        padding: 0.6rem 0.9rem;
+        cursor: pointer;
+        border-radius: 0 6px 6px 0;
+      }
+      .list button b {
+        display: block;
+        font: 600 1rem var(--head);
+      }
+      .list button span {
+        display: block;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+      .list button[aria-selected="true"] {
+        background: var(--surface);
+        border-left-color: var(--blue);
+      }
+      @media (max-width: 799px) {
+        .list {
+          flex-direction: row;
+          overflow-x: auto;
+        }
+        .list button {
+          flex: 0 0 auto;
+          border-left: 0;
+          border-bottom: 3px solid transparent;
+          border-radius: 6px 6px 0 0;
+        }
+        .list button[aria-selected="true"] {
+          border-bottom-color: var(--blue);
+        }
+        .list button span {
+          display: none;
+        }
+      }
+      [role="tabpanel"] {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: var(--r);
+        padding: clamp(1.1rem, 3vw, 1.9rem);
+      }
+      html:not(.js) [role="tabpanel"][hidden] {
+        display: block;
+        margin-bottom: 1rem;
+      }
+      .meta {
+        color: var(--muted);
+        margin-bottom: 1rem;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin: 1rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tl {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .tl > li {
+        display: grid;
+        gap: 0.25rem 1.5rem;
+        grid-template-columns: minmax(0, 1fr);
+        border-left: 2px solid var(--rule);
+        padding: 0 0 1.75rem 1.25rem;
+        margin: 0;
+        position: relative;
+      }
+      .tl > li::before {
+        content: "";
+        position: absolute;
+        left: -7px;
+        top: 0.5rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+      @media (min-width: 700px) {
+        .tl > li {
+          grid-template-columns: 9rem minmax(0, 1fr);
+        }
+      }
+      .tl time {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .ledger {
+        list-style: none;
+        padding: 0;
+        margin: 0.25rem 0 0;
+      }
+      .ledger li {
+        padding: 0.3rem 0;
+        border-bottom: 1px solid var(--rule);
+        margin: 0;
+      }
+      .cols {
+        display: grid;
+        gap: 1.5rem 3rem;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (min-width: 700px) {
+        .cols {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .repos p {
+        margin-bottom: 0.85rem;
+      }
+      .repos b {
+        font-family: var(--head);
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        padding: 1.5rem 0 2.5rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#top">Youssef Mazini</a>
+        <nav aria-label="Sections">
+          <a href="#projects">Projects</a><a href="#experience">Experience</a
+          ><a href="#cloud">Cloud</a><a href="#learning">Learning</a
+          ><a href="#repos">Repos</a><a href="#contact">Contact</a
+          ><button id="theme" type="button">Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap">
+        <section class="hero" id="top">
+          <div>
+            <h1 data-in style="--i: 0">
+              I build backend systems, AI tools and the infrastructure they run
+              on.
+            </h1>
+            <p class="lede" data-in style="--i: 1">
+              I’m Youssef, a software engineering student at 1337, the 42
+              Network school in Morocco. Before I wrote serious code I did years
+              of client work, so I start every project from the problem it has
+              to solve.
+            </p>
+            <p class="status" data-in style="--i: 2">
+              Open to internships, in Morocco or remote.
+            </p>
+            <div class="btns" data-in style="--i: 3">
+              <a class="btn main" href="#projects">See my projects</a
+              ><a class="btn" href="mailto:thejoceph@gmail.com">Email me</a>
+            </div>
+          </div>
+          <ul class="proof" data-in style="--i: 4">
+            <li>
+              <b>An HTTP/1.1 server from scratch</b
+              ><span>Webserv: C++98, one epoll loop, CGI, virtual hosts.</span>
+            </li>
+            <li>
+              <b>A multi-tenant SaaS with RAG</b
+              ><span>InsightFlow, built with a team of 5.</span>
+            </li>
+            <li>
+              <b>29 public repositories</b
+              ><span>AI tools, systems code, DevOps and guides.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="block" id="about">
+          <h2>Toolbox</h2>
+          <dl class="tools">
+            <div>
+              <dt>Languages</dt>
+              <dd>C, C++98, Python, TypeScript, JavaScript, SQL, Bash</dd>
+            </div>
+            <div>
+              <dt>Backend</dt>
+              <dd>
+                FastAPI, NestJS, REST, HTTP/1.1, CGI, Redis, PostgreSQL,
+                pgvector
+              </dd>
+            </div>
+            <div>
+              <dt>AI</dt>
+              <dd>
+                RAG, embeddings, OpenRouter, ReAct agents, BM25 and reranking,
+                VADER
+              </dd>
+            </div>
+            <div>
+              <dt>DevOps</dt>
+              <dd>
+                Docker, Docker Compose, Kubernetes, GitHub Actions, Nginx, AWS
+                (VPC, EC2, ALB, S3)
+              </dd>
+            </div>
+            <div>
+              <dt>Spoken</dt>
+              <dd>English, Arabic, French</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="block" id="projects">
+          <h2>Projects</h2>
+          <div class="insp">
+            <div
+              class="list"
+              role="tablist"
+              aria-label="Projects"
+              aria-orientation="vertical"
+            >
+              <button
+                role="tab"
+                id="tab-insightflow"
+                aria-controls="p-insightflow"
+                aria-selected="true"
+              >
+                <b>InsightFlow</b><span>Reddit research SaaS, team of 5</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-webserv"
+                aria-controls="p-webserv"
+                aria-selected="false"
+              >
+                <b>Webserv</b><span>HTTP server in C++98</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-redintel"
+                aria-controls="p-redintel"
+                aria-selected="false"
+              >
+                <b>RedIntel-Suite</b><span>Reddit intelligence tools</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-agents"
+                aria-controls="p-agents"
+                aria-selected="false"
+              >
+                <b>Agent and RAG engine</b
+                ><span>Python, tool calling, retrieval</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-telegram"
+                aria-controls="p-telegram"
+                aria-selected="false"
+              >
+                <b>Telegram bot framework</b><span>My most-starred repo</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-learning"
+                aria-controls="p-learning"
+                aria-selected="false"
+              >
+                <b>ScriptFlow and VidMind</b><span>Offline AI study tools</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-inception"
+                aria-controls="p-inception"
+                aria-selected="false"
+              >
+                <b>Inception</b><span>Docker infrastructure</span>
+              </button>
+              <button
+                role="tab"
+                id="tab-tools"
+                aria-controls="p-tools"
+                aria-selected="false"
+              >
+                <b>Tools and guides</b><span>For 42 students</span>
+              </button>
+            </div>
+            <div>
+              <article
+                role="tabpanel"
+                id="p-insightflow"
+                aria-labelledby="tab-insightflow"
+              >
+                <h3>InsightFlow</h3>
+                <p class="meta">
+                  ft_transcendence, team of 5, July to September 2026. I built
+                  the gateway service (NestJS) and the analysis service
+                  (FastAPI).
+                </p>
+                <p>
+                  A founder enters a subreddit, keyword, post or user.
+                  InsightFlow collects the comments, scores their sentiment, and
+                  writes a SWOT analysis and a Blue Ocean strategy canvas. A
+                  chat answers follow-up questions and cites the original
+                  comments.
+                </p>
+                <ul>
+                  <li>
+                    Sentiment with VADER, 384-dimension embeddings stored in
+                    PostgreSQL with pgvector.
+                  </li>
+                  <li>
+                    RAG: embed the question, search pgvector, answer with an LLM
+                    through OpenRouter.
+                  </li>
+                  <li>
+                    The team also delivered organizations with roles, 42 OAuth
+                    and 2FA, live job status over WebSocket, Stripe test-mode
+                    plans, API keys, a WAF, Vault, Prometheus and Grafana, and
+                    daily backups.
+                  </li>
+                </ul>
+                <p class="meta">
+                  Built with NestJS, FastAPI, PostgreSQL, Redis, BullMQ, Docker
+                  Compose and Nginx.
+                </p>
+              </article>
+              <article
+                role="tabpanel"
+                id="p-webserv"
+                aria-labelledby="tab-webserv"
+                hidden
+              >
+                <h3>Webserv</h3>
+                <p class="meta">
+                  Team project, April to June 2026. I built routing, POST
+                  uploads, CGI execution and the response builder.
+                </p>
+                <p>
+                  An HTTP/1.1 web server written from scratch in C++98, with an
+                  nginx-style configuration file.
+                </p>
+                <ul>
+                  <li>
+                    One non-blocking epoll loop, virtual hosts, static files,
+                    DELETE, chunked decoding, autoindex, redirects and
+                    keep-alive.
+                  </li>
+                  <li>
+                    CGI through fork and execve (PHP and Python), non-blocking,
+                    with a 5 second timeout.
+                  </li>
+                  <li>
+                    Request validation with 400, 411, 413, 414, 501 and 505
+                    responses.
+                  </li>
+                </ul>
+                <ul class="links">
+                  <li>
+                    <a href="https://github.com/yomazini/42cursus-fork-webserv"
+                      >Source on GitHub</a
+                    >
+                  </li>
+                </ul>
+              </article>
+              <article
+                role="tabpanel"
+                id="p-redintel"
+                aria-labelledby="tab-redintel"
+                hidden
+              >
+                <h3>RedIntel-Suite</h3>
+                <p class="meta">
+                  A four-tool Reddit intelligence ecosystem in Python.
+                </p>
+                <ul>
+                  <li>
+                    <b>RedScraperPro</b>: scrapes posts and comments, scores
+                    sentiment, exports CSV, XLSX and JSON.
+                  </li>
+                  <li>
+                    <b>RedOceanRadar</b>: SWOT, Blue Ocean and market-gap
+                    analysis with PDF reports.
+                  </li>
+                  <li>
+                    <b>RedNexusPro</b>: lead generation with contact extraction,
+                    influencer mapping and SMTP verification.
+                  </li>
+                  <li>
+                    <b>K8s-RedOcean-Platform</b>: a pipeline from Reddit to
+                    sentiment to an AI-written blog post on WordPress, running
+                    on kubeadm and AWS.
+                  </li>
+                </ul>
+                <ul class="links">
+                  <li>
+                    <a href="https://github.com/yomazini/RedIntel-Suite"
+                      >RedIntel-Suite</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/RedScraperPro"
+                      >RedScraperPro</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/RedOceanRadar"
+                      >RedOceanRadar</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/RedNexusPro"
+                      >RedNexusPro</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/K8s-RedOcean-Platform"
+                      >K8s-RedOcean-Platform</a
+                    >
+                  </li>
+                </ul>
+              </article>
+              <article
+                role="tabpanel"
+                id="p-agents"
+                aria-labelledby="tab-agents"
+                hidden
+              >
+                <h3>Coding agent and RAG search engine</h3>
+                <ul>
+                  <li>
+                    <b>py-coding-agent</b>: a ReAct coding agent with tool
+                    calling, sandboxed file operations and a test loop. It is my
+                    Boot.dev “Build an AI Agent in Python” project.
+                  </li>
+                  <li>
+                    <b>py-rag-search-engine</b>: BM25 and dense retrieval
+                    combined with reciprocal rank fusion, reranking, and
+                    CLIP-based multimodal search.
+                  </li>
+                </ul>
+                <ul class="links">
+                  <li>
+                    <a href="https://github.com/yomazini/py-coding-agent"
+                      >py-coding-agent</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/py-rag-search-engine"
+                      >py-rag-search-engine</a
+                    >
+                  </li>
+                </ul>
+              </article>
+              <article
+                role="tabpanel"
+                id="p-telegram"
+                aria-labelledby="tab-telegram"
+                hidden
+              >
+                <h3>Telegram automation bot framework</h3>
+                <p>
+                  A framework for running Telegram bots 24/7, with AI agents, a
+                  yt-dlp media downloader, Redis, Docker, and guides for N8N and
+                  MCP.
+                </p>
+                <ul class="links">
+                  <li>
+                    <a
+                      href="https://github.com/yomazini/telegram-automation-bot-framework"
+                      >Source on GitHub</a
+                    >
+                  </li>
+                </ul>
+              </article>
+              <article
+                role="tabpanel"
+                id="p-learning"
+                aria-labelledby="tab-learning"
+                hidden
+              >
+                <h3>ScriptFlow and VidMind</h3>
+                <ul>
+                  <li>
+                    <b>ScriptFlow</b>: an offline AI transcription app for
+                    YouTube, more than 1000 sites and local files, with TXT, SRT
+                    and PDF export.
+                  </li>
+                  <li>
+                    <b>VidMind</b>: turns video, audio and documents into
+                    summaries, flashcards and quizzes.
+                  </li>
+                </ul>
+                <ul class="links">
+                  <li>
+                    <a href="https://github.com/yomazini/ScriptFlow"
+                      >ScriptFlow</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/VidMind">VidMind</a>
+                  </li>
+                </ul>
+              </article>
+              <article
+                role="tabpanel"
+                id="p-inception"
+                aria-labelledby="tab-inception"
+                hidden
+              >
+                <h3>Inception</h3>
+                <p class="meta">42 project.</p>
+                <p>
+                  A multi-container Docker Compose stack in a virtual machine:
+                  Nginx, WordPress with PHP-FPM and MariaDB, each from its own
+                  Dockerfile. Bonus services: Redis, FTP, Adminer, Portainer and
+                  a static website. No secrets in the repository.
+                </p>
+                <ul class="links">
+                  <li>
+                    <a href="https://github.com/yomazini/42cursus-inception"
+                      >Source on GitHub</a
+                    >
+                  </li>
+                </ul>
+              </article>
+              <article
+                role="tabpanel"
+                id="p-tools"
+                aria-labelledby="tab-tools"
+                hidden
+              >
+                <h3>Tools and guides</h3>
+                <ul>
+                  <li>
+                    <b>42BleachClean</b>: cache and system cleaner for 42 and
+                    1337 students, with a duplicate finder and auto-clean.
+                  </li>
+                  <li>
+                    <b>42cursus-Netpractice</b>: a visual networking guide with
+                    OSI, TCP/IP, subnetting and levels 1 to 10.
+                  </li>
+                  <li>
+                    <b>dotfiles</b>: Gruvbox Vim, Tmux and Zsh setup with a
+                    one-line install and rollback.
+                  </li>
+                  <li>
+                    <b>42cursus-Born2BeRoot</b>: a Linux VM hardening guide.
+                  </li>
+                </ul>
+                <ul class="links">
+                  <li>
+                    <a href="https://github.com/yomazini/42BleachClean"
+                      >42BleachClean</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/42cursus-Netpractice"
+                      >Netpractice</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/dotfiles">dotfiles</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/yomazini/42cursus-Born2BeRoot"
+                      >Born2BeRoot</a
+                    >
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="experience">
+          <h2>Experience</h2>
+          <ol class="tl">
+            <li>
+              <time>Oct 2024 to now</time>
+              <div>
+                <h3>1337 School (42 Network), Morocco</h3>
+                <p>
+                  Computer Science through peer-to-peer, project-based learning.
+                  Core projects in C: libft, get_next_line, push_swap and Pipex
+                  (125/100 each), ft_printf, so_long and Philosophers (100/100),
+                  minishell (101/100, where I owned execution, processes and
+                  redirections), plus Cub3D, Born2BeRoot, C++ modules, Webserv,
+                  Inception and ft_transcendence. Scores come from my repository
+                  READMEs.
+                </p>
+              </div>
+            </li>
+            <li>
+              <time>Freelance</time>
+              <div>
+                <h3>Digital marketer and automation, Fiverr</h3>
+                <p>
+                  Data mining from Twitter, Reddit, Facebook and websites,
+                  Python automation and scraping, SEO, and email automation for
+                  client funnels. Rated 5.0 from 103 reviews.
+                  <a href="https://www.fiverr.com/joceph1">Fiverr profile</a>
+                </p>
+              </div>
+            </li>
+            <li>
+              <time>2021 to 2023</time>
+              <div>
+                <h3>Hassan II University, Morocco</h3>
+                <p>
+                  DEUG in English studies, with business English, professional
+                  communication and presentation skills.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="block" id="cloud">
+          <h2>Cloud and DevOps</h2>
+          <div>
+            <p>
+              I studied AWS from the ground up and built the course capstone: a
+              custom VPC (10.0.0.0/16) with two public and two private subnets
+              across two availability zones, an internet gateway and a NAT
+              gateway, and separate route tables and security groups. Web
+              servers in the private subnets run Apache, sit behind an
+              Application Load Balancer, and scale with an Auto Scaling group.
+            </p>
+            <p>
+              Around that: IAM policies and least privilege, S3 and CloudFront,
+              CloudWatch and CloudTrail, KMS encryption, Route 53, and
+              disaster-recovery strategies.
+            </p>
+            <p>
+              Docker runs through Inception and the Boot.dev Docker course.
+              Kubernetes comes from the Boot.dev course and the
+              K8s-RedOcean-Platform repo. CI/CD comes from GitHub Actions.
+            </p>
+          </div>
+        </section>
+
+        <section class="block" id="learning">
+          <h2>Learning</h2>
+          <div class="cols">
+            <div>
+              <h3>Boot.dev</h3>
+              <p>
+                17 courses and one project finished between December 2025 and
+                October 2026.
+                <a href="https://www.boot.dev/u/thejoceph">Public profile</a>
+              </p>
+              <ul class="ledger">
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/6afa918b-5b59-467b-b198-1ef6f429fbb3"
+                    >Build an AI Agent in Python</a
+                  >
+                  (project)
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/a12bd29a-7a6b-46bf-9351-713f5fc3d29e"
+                    >Retrieval Augmented Generation</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/01b224a4-7ea8-4cd4-94d0-9b4e60f220e8"
+                    >Data Structures and Algorithms in Python</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/b37b4e0e-2151-4c72-9ef3-c495541755f1"
+                    >HTTP Servers in TypeScript</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/10df7e3d-378e-409b-9207-8ac2952ae3f1"
+                    >HTTP Clients in TypeScript</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/112e58f8-2952-408a-909d-a1edff344b91"
+                    >Web Security in TypeScript</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/b77faf20-b50d-461c-a169-32c55fa6324c"
+                    >SQL</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/5cdc099b-d963-47ba-8c7c-5a1a64ccb3de"
+                    >Kubernetes</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.boot.dev/certificates/bdb857d5-6027-47e6-b81c-6a2d10e0a321"
+                    >File Servers and CDNs with S3 and CloudFront</a
+                  >
+                </li>
+              </ul>
+              <p style="margin-top: 0.75rem">
+                Also Python, JavaScript, TypeScript, Docker, Git and CI/CD with
+                GitHub Actions.
+              </p>
+            </div>
+            <div>
+              <h3>Other courses</h3>
+              <ul class="ledger">
+                <li>IT, cloud, TCP/IP and DevOps fundamentals</li>
+                <li>AWS core services for beginners</li>
+                <li>Linux bootcamp for beginners</li>
+                <li>Bash scripting mastery</li>
+                <li>Git and GitHub mastery</li>
+                <li>Kubernetes mastery 101</li>
+              </ul>
+              <h4>Writing</h4>
+              <p>
+                I write about these tools on
+                <a href="https://medium.com/@mazini">Medium</a>, including
+                <a
+                  href="https://medium.com/@mazini/from-strategic-blindness-to-blue-ocean-dominance-how-open-source-redoceanradar-transforms-raw-data-3571e0a178d8"
+                  >RedOceanRadar</a
+                >
+                and
+                <a
+                  href="https://medium.com/@mazini/the-hidden-psychology-of-elite-developers-why-your-environment-is-everything-6d0a475e354e"
+                  >how environment shapes developers</a
+                >.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block repos" id="repos">
+          <h2>All repositories</h2>
+          <div>
+            <p>
+              <b>AI and automation:</b>
+              <a
+                href="https://github.com/yomazini/telegram-automation-bot-framework"
+                >telegram-automation-bot-framework</a
+              >,
+              <a href="https://github.com/yomazini/py-coding-agent"
+                >py-coding-agent</a
+              >,
+              <a href="https://github.com/yomazini/py-rag-search-engine"
+                >py-rag-search-engine</a
+              >,
+              <a href="https://github.com/yomazini/ScriptFlow">ScriptFlow</a>,
+              <a href="https://github.com/yomazini/VidMind">VidMind</a>,
+              <a href="https://github.com/yomazini/RedIntel-Suite"
+                >RedIntel-Suite</a
+              >,
+              <a href="https://github.com/yomazini/RedScraperPro"
+                >RedScraperPro</a
+              >,
+              <a href="https://github.com/yomazini/RedOceanRadar"
+                >RedOceanRadar</a
+              >,
+              <a href="https://github.com/yomazini/RedNexusPro">RedNexusPro</a>,
+              <a href="https://github.com/yomazini/K8s-RedOcean-Platform"
+                >K8s-RedOcean-Platform</a
+              >
+            </p>
+            <p>
+              <b>Systems in C and C++:</b>
+              <a href="https://github.com/yomazini/42cursus-libft">libft</a>,
+              <a href="https://github.com/yomazini/42Cursus-get_next_line"
+                >get_next_line</a
+              >,
+              <a href="https://github.com/yomazini/42cursus-ft_printf"
+                >ft_printf</a
+              >,
+              <a href="https://github.com/yomazini/42cursus-push_swap"
+                >push_swap</a
+              >, <a href="https://github.com/yomazini/42cursus-Pipex">Pipex</a>,
+              <a href="https://github.com/yomazini/42cursus-minishell"
+                >minishell</a
+              >, <a href="https://github.com/yomazini/42cursus-Cub3D">Cub3D</a>,
+              <a href="https://github.com/yomazini/42cursus-Dinnig-Philosophers"
+                >Philosophers</a
+              >,
+              <a href="https://github.com/yomazini/42Cursus-so_long">so_long</a
+              >,
+              <a href="https://github.com/yomazini/42cursus-fork-webserv"
+                >webserv</a
+              >,
+              <a href="https://github.com/yomazini/42cursus-cpp-modules"
+                >cpp-modules</a
+              >
+            </p>
+            <p>
+              <b>DevOps and Linux:</b>
+              <a href="https://github.com/yomazini/42cursus-inception"
+                >inception</a
+              >,
+              <a href="https://github.com/yomazini/42cursus-Born2BeRoot"
+                >Born2BeRoot</a
+              >, <a href="https://github.com/yomazini/dotfiles">dotfiles</a>,
+              <a href="https://github.com/yomazini/42BleachClean"
+                >42BleachClean</a
+              >,
+              <a
+                href="https://github.com/yomazini/learn-cicd-typescript-starter"
+                >learn-cicd-typescript-starter</a
+              >
+            </p>
+            <p>
+              <b>Guides and notes:</b>
+              <a href="https://github.com/yomazini/42cursus-Netpractice"
+                >Netpractice</a
+              >,
+              <a href="https://github.com/yomazini/System-Desing-Guide"
+                >System-Desing-Guide</a
+              >,
+              <a href="https://github.com/yomazini/Mathematical-Thinking"
+                >Mathematical-Thinking</a
+              >
+            </p>
+          </div>
+        </section>
+
+        <section class="block" id="contact">
+          <h2>Contact</h2>
+          <div>
+            <p>
+              Email is the best way to reach me. I’m looking for a backend, AI
+              or DevOps internship, in Morocco or remote.
+            </p>
+            <dl class="tools">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href="mailto:thejoceph@gmail.com">thejoceph@gmail.com</a>
+                </dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a href="https://www.linkedin.com/in/youssef-mazini/"
+                    >youssef-mazini</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/yomazini">yomazini</a></dd>
+              </div>
+              <div>
+                <dt>Medium</dt>
+                <dd><a href="https://medium.com/@mazini">@mazini</a></dd>
+              </div>
+              <div>
+                <dt>Fiverr</dt>
+                <dd><a href="https://www.fiverr.com/joceph1">joceph1</a></dd>
+              </div>
+              <div>
+                <dt>X</dt>
+                <dd>
+                  <a href="https://x.com/mazini_youssef">@mazini_youssef</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">Hand-written HTML and CSS, hosted on GitHub Pages.</div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement,
+          btn = document.getElementById("theme");
+        function cur() {
+          return (
+            root.dataset.theme ||
+            (matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light")
+          );
+        }
+        function label() {
+          btn.textContent = cur() === "dark" ? "Light mode" : "Dark mode";
+        }
+        btn.addEventListener("click", function () {
+          var n = cur() === "dark" ? "light" : "dark";
+          root.dataset.theme = n;
+          try {
+            localStorage.setItem("theme", n);
+          } catch (e) {}
+          label();
+        });
+        label();
+        var tabs = [].slice.call(document.querySelectorAll("[role=tab]")),
+          panels = tabs.map(function (t) {
+            return document.getElementById(t.getAttribute("aria-controls"));
+          });
+        function pick(i, focus) {
+          tabs.forEach(function (t, j) {
+            var on = i === j;
+            t.setAttribute("aria-selected", on);
+            t.tabIndex = on ? 0 : -1;
+            panels[j].hidden = !on;
+          });
+          if (focus) tabs[i].focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () {
+            pick(i);
+          });
+          t.addEventListener("keydown", function (e) {
+            var k = e.key,
+              n = null,
+              c = tabs.length;
+            if (k === "ArrowDown" || k === "ArrowRight") n = (i + 1) % c;
+            else if (k === "ArrowUp" || k === "ArrowLeft") n = (i - 1 + c) % c;
+            else if (k === "Home") n = 0;
+            else if (k === "End") n = c - 1;
+            if (n !== null) {
+              e.preventDefault();
+              pick(n, true);
+            }
+          });
+        });
+        var s = tabs
+          .map(function (t) {
+            return t.id;
+          })
+          .indexOf("tab-" + location.hash.slice(1));
+        pick(s >= 0 ? s : 0);
+      })();
+    </script>
+  </body>
+</html>
