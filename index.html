@@ -6,7 +6,7 @@
     <title>Youssef Mazini – backend and AI engineering student</title>
     <meta
       name="description"
-      content="Youssef Mazini, software engineering student at 1337 (42 Network). Backend systems, LLM-powered tools and DevOps projects. Looking for an internship in Morocco or remote."
+      content="Youssef Mazini builds backend and applied AI systems with Python, FastAPI, TypeScript and NestJS. Explore InsightFlow and Webserv. Open to internships in Morocco or remote."
     />
     <meta name="theme-color" content="#F2F4F8" />
     <link
@@ -453,35 +453,52 @@
         <section class="hero" id="top">
           <div>
             <h1 data-in style="--i: 0">
-              I build backend systems, AI tools and the infrastructure they run
-              on.
+              I build APIs and AI tools people can check.
             </h1>
             <p class="lede" data-in style="--i: 1">
-              I’m Youssef, a software engineering student at 1337, the 42
-              Network school in Morocco. Before I wrote serious code I did years
-              of client work, so I start every project from the problem it has
-              to solve.
+              I’m Youssef Mazini. I completed the 1337 Common Core and build
+              backend systems in Python and TypeScript. For InsightFlow, I built
+              the NestJS gateway and FastAPI analysis service that help teams
+              research customer concerns and trace AI answers back to original
+              Reddit comments.
             </p>
             <p class="status" data-in style="--i: 2">
-              Open to internships, in Morocco or remote.
+              Open to backend and applied AI internships in Morocco or remote.
             </p>
             <div class="btns" data-in style="--i: 3">
-              <a class="btn main" href="#projects">See my projects</a
+              <a class="btn main" href="#projects">See selected projects</a
               ><a class="btn" href="mailto:thejoceph@gmail.com">Email me</a>
             </div>
           </div>
           <ul class="proof" data-in style="--i: 4">
             <li>
-              <b>An HTTP/1.1 server from scratch</b
-              ><span>Webserv: C++98, one epoll loop, CGI, virtual hosts.</span>
+              <b
+                ><a href="https://github.com/yomazini/ft_transcendence/"
+                  >InsightFlow on GitHub</a
+                ></b
+              >
+              <span
+                >NestJS job validation, FastAPI retrieval and answers with
+                source comments.</span
+              >
             </li>
             <li>
-              <b>A multi-tenant SaaS with RAG</b
-              ><span>InsightFlow, built with a team of 5.</span>
+              <b
+                ><a href="https://github.com/yomazini/42cursus-fork-webserv"
+                  >Webserv on GitHub</a
+                ></b
+              >
+              <span
+                >C++98 HTTP routing, file uploads and CGI child processes with
+                timeouts.</span
+              >
             </li>
             <li>
-              <b>29 public repositories</b
-              ><span>AI tools, systems code, DevOps and guides.</span>
+              <b>Freelance automation</b
+              ><span
+                >Python data collection and client workflows. Served 100+
+                freelance clients.</span
+              >
             </li>
           </ul>
         </section>
@@ -510,13 +527,13 @@
             <div>
               <dt>DevOps</dt>
               <dd>
-                Docker, Docker Compose, Kubernetes, GitHub Actions, Nginx, AWS
-                (VPC, EC2, ALB, S3)
+                Docker, Docker Compose, GitHub Actions, Nginx, AWS (VPC, EC2,
+                ALB, S3)
               </dd>
             </div>
             <div>
               <dt>Spoken</dt>
-              <dd>English, Arabic, French</dd>
+              <dd>English, Arabic, basic French</dd>
             </div>
           </dl>
         </section>
@@ -548,28 +565,12 @@
               </button>
               <button
                 role="tab"
-                id="tab-redintel"
-                aria-controls="p-redintel"
-                aria-selected="false"
-              >
-                <b>RedIntel-Suite</b><span>Reddit intelligence tools</span>
-              </button>
-              <button
-                role="tab"
                 id="tab-agents"
                 aria-controls="p-agents"
                 aria-selected="false"
               >
                 <b>Agent and RAG engine</b
                 ><span>Python, tool calling, retrieval</span>
-              </button>
-              <button
-                role="tab"
-                id="tab-telegram"
-                aria-controls="p-telegram"
-                aria-selected="false"
-              >
-                <b>Telegram bot framework</b><span>My most-starred repo</span>
               </button>
               <button
                 role="tab"
@@ -604,37 +605,43 @@
               >
                 <h3>InsightFlow</h3>
                 <p class="meta">
-                  ft_transcendence, team of 5, July to September 2026. I built
-                  the gateway service (NestJS) and the analysis service
-                  (FastAPI).
+                  ft_transcendence, team of 5, 2026. I built the gateway service
+                  (NestJS) and the analysis service (FastAPI).
                 </p>
                 <p>
-                  A founder enters a subreddit, keyword, post or user.
-                  InsightFlow collects the comments, scores their sentiment, and
-                  writes a SWOT analysis and a Blue Ocean strategy canvas. A
-                  chat answers follow-up questions and cites the original
-                  comments.
+                  InsightFlow helps founders and small teams find recurring
+                  customer concerns in Reddit discussions. Users can inspect
+                  sentiment and SWOT reports, ask follow-up questions and open
+                  the original comments behind each answer.
                 </p>
                 <ul>
                   <li>
-                    Sentiment with VADER, 384-dimension embeddings stored in
-                    PostgreSQL with pgvector.
+                    Validated research-job inputs in the NestJS gateway. In
+                    FastAPI, scored sentiment with VADER and made comments
+                    searchable by meaning with pgvector.
                   </li>
                   <li>
-                    RAG: embed the question, search pgvector, answer with an LLM
-                    through OpenRouter.
+                    Scoped retrieval to the selected research job, reranked
+                    matching comments and returned them with each OpenRouter
+                    answer.
                   </li>
                   <li>
-                    The team also delivered organizations with roles, 42 OAuth
-                    and 2FA, live job status over WebSocket, Stripe test-mode
-                    plans, API keys, a WAF, Vault, Prometheus and Grafana, and
-                    daily backups.
+                    Teammates built authentication, data collection, reporting
+                    and the frontend. I collaborated through pull requests and
+                    CI.
                   </li>
                 </ul>
                 <p class="meta">
                   Built with NestJS, FastAPI, PostgreSQL, Redis, BullMQ, Docker
                   Compose and Nginx.
                 </p>
+                <ul class="links">
+                  <li>
+                    <a href="https://github.com/yomazini/ft_transcendence/"
+                      >View InsightFlow source on GitHub</a
+                    >
+                  </li>
+                </ul>
               </article>
               <article
                 role="tabpanel"
@@ -676,63 +683,6 @@
               </article>
               <article
                 role="tabpanel"
-                id="p-redintel"
-                aria-labelledby="tab-redintel"
-                hidden
-              >
-                <h3>RedIntel-Suite</h3>
-                <p class="meta">
-                  A four-tool Reddit intelligence ecosystem in Python.
-                </p>
-                <ul>
-                  <li>
-                    <b>RedScraperPro</b>: scrapes posts and comments, scores
-                    sentiment, exports CSV, XLSX and JSON.
-                  </li>
-                  <li>
-                    <b>RedOceanRadar</b>: SWOT, Blue Ocean and market-gap
-                    analysis with PDF reports.
-                  </li>
-                  <li>
-                    <b>RedNexusPro</b>: lead generation with contact extraction,
-                    influencer mapping and SMTP verification.
-                  </li>
-                  <li>
-                    <b>K8s-RedOcean-Platform</b>: a pipeline from Reddit to
-                    sentiment to an AI-written blog post on WordPress, running
-                    on kubeadm and AWS.
-                  </li>
-                </ul>
-                <ul class="links">
-                  <li>
-                    <a href="https://github.com/yomazini/RedIntel-Suite"
-                      >RedIntel-Suite</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://github.com/yomazini/RedScraperPro"
-                      >RedScraperPro</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://github.com/yomazini/RedOceanRadar"
-                      >RedOceanRadar</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://github.com/yomazini/RedNexusPro"
-                      >RedNexusPro</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://github.com/yomazini/K8s-RedOcean-Platform"
-                      >K8s-RedOcean-Platform</a
-                    >
-                  </li>
-                </ul>
-              </article>
-              <article
-                role="tabpanel"
                 id="p-agents"
                 aria-labelledby="tab-agents"
                 hidden
@@ -759,27 +709,6 @@
                   <li>
                     <a href="https://github.com/yomazini/py-rag-search-engine"
                       >py-rag-search-engine</a
-                    >
-                  </li>
-                </ul>
-              </article>
-              <article
-                role="tabpanel"
-                id="p-telegram"
-                aria-labelledby="tab-telegram"
-                hidden
-              >
-                <h3>Telegram automation bot framework</h3>
-                <p>
-                  A framework for running Telegram bots 24/7, with AI agents, a
-                  yt-dlp media downloader, Redis, Docker, and guides for N8N and
-                  MCP.
-                </p>
-                <ul class="links">
-                  <li>
-                    <a
-                      href="https://github.com/yomazini/telegram-automation-bot-framework"
-                      >Source on GitHub</a
                     >
                   </li>
                 </ul>
@@ -892,24 +821,20 @@
               <div>
                 <h3>1337 School (42 Network), Morocco</h3>
                 <p>
-                  Computer Science through peer-to-peer, project-based learning.
-                  Core projects in C: libft, get_next_line, push_swap and Pipex
-                  (125/100 each), ft_printf, so_long and Philosophers (100/100),
-                  minishell (101/100, where I owned execution, processes and
-                  redirections), plus Cub3D, Born2BeRoot, C++ modules, Webserv,
-                  Inception and ft_transcendence. Scores come from my repository
-                  READMEs.
+                  Completed the Common Core in peer-to-peer, project-based
+                  computer science. Projects include minishell (processes and
+                  redirections), Webserv, Inception and ft_transcendence.
                 </p>
               </div>
             </li>
             <li>
               <time>Freelance</time>
               <div>
-                <h3>Digital marketer and automation, Fiverr</h3>
+                <h3>Freelance automation and digital marketing</h3>
                 <p>
-                  Data mining from Twitter, Reddit, Facebook and websites,
-                  Python automation and scraping, SEO, and email automation for
-                  client funnels. Rated 5.0 from 103 reviews.
+                  I served more than 100 freelance clients. My work included
+                  Python data collection from websites and social platforms, SEO
+                  and email automation.
                   <a href="https://www.fiverr.com/joceph1">Fiverr profile</a>
                 </p>
               </div>
@@ -944,8 +869,8 @@
               disaster-recovery strategies.
             </p>
             <p>
-              Docker runs through Inception and the Boot.dev Docker course.
-              Kubernetes comes from the Boot.dev course and the
+              Docker runs through Inception and the Boot.dev Docker course. My
+              introductory Kubernetes coursework includes Boot.dev. See the
               K8s-RedOcean-Platform repo. CI/CD comes from GitHub Actions.
             </p>
           </div>
@@ -957,8 +882,8 @@
             <div>
               <h3>Boot.dev</h3>
               <p>
-                17 courses and one project finished between December 2025 and
-                October 2026.
+                Selected courses and projects in Python, web development and
+                infrastructure.
                 <a href="https://www.boot.dev/u/thejoceph">Public profile</a>
               </p>
               <ul class="ledger">
@@ -1031,7 +956,7 @@
                 <li>Linux bootcamp for beginners</li>
                 <li>Bash scripting mastery</li>
                 <li>Git and GitHub mastery</li>
-                <li>Kubernetes mastery 101</li>
+                <li>Kubernetes 101</li>
               </ul>
               <h4>Writing</h4>
               <p>
@@ -1056,10 +981,6 @@
           <div>
             <p>
               <b>AI and automation:</b>
-              <a
-                href="https://github.com/yomazini/telegram-automation-bot-framework"
-                >telegram-automation-bot-framework</a
-              >,
               <a href="https://github.com/yomazini/py-coding-agent"
                 >py-coding-agent</a
               >,
@@ -1068,16 +989,6 @@
               >,
               <a href="https://github.com/yomazini/ScriptFlow">ScriptFlow</a>,
               <a href="https://github.com/yomazini/VidMind">VidMind</a>,
-              <a href="https://github.com/yomazini/RedIntel-Suite"
-                >RedIntel-Suite</a
-              >,
-              <a href="https://github.com/yomazini/RedScraperPro"
-                >RedScraperPro</a
-              >,
-              <a href="https://github.com/yomazini/RedOceanRadar"
-                >RedOceanRadar</a
-              >,
-              <a href="https://github.com/yomazini/RedNexusPro">RedNexusPro</a>,
               <a href="https://github.com/yomazini/K8s-RedOcean-Platform"
                 >K8s-RedOcean-Platform</a
               >
@@ -1144,8 +1055,8 @@
           <h2>Contact</h2>
           <div>
             <p>
-              Email is the best way to reach me. I’m looking for a backend, AI
-              or DevOps internship, in Morocco or remote.
+              I’m looking for a backend or applied AI internship in Morocco or
+              remote. Email is the best way to reach me.
             </p>
             <dl class="tools">
               <div>
