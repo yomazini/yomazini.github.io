@@ -6,7 +6,7 @@
     <title>Youssef Mazini – backend and AI engineering student</title>
     <meta
       name="description"
-      content="Youssef Mazini builds backend and applied AI systems with Python, FastAPI, TypeScript and NestJS. Explore InsightFlow and Webserv. Open to internships in Morocco or remote."
+      content="Youssef Mazini builds backend APIs and AI tools after working with 100+ freelance clients. Explore InsightFlow and Webserv. Open to internships in Morocco or remote."
     />
     <meta name="theme-color" content="#F2F4F8" />
     <link
@@ -159,6 +159,7 @@
       }
       .status::before {
         content: "";
+        flex: 0 0 0.7rem;
         width: 0.7rem;
         height: 0.7rem;
         border-radius: 50%;
@@ -180,6 +181,62 @@
       .btn.main {
         background: var(--blue);
         color: #fff;
+      }
+      .project-actions {
+        margin-top: 1.25rem;
+      }
+      .project-actions .btn {
+        padding: 0.5rem 0.85rem;
+      }
+      .project-evidence {
+        margin: 1.25rem 0;
+        padding: 0.8rem 1rem;
+        border-left: 3px solid var(--blue);
+        background: var(--paper);
+      }
+      .project-evidence p {
+        margin: 0.3rem 0;
+      }
+      .project-dialog {
+        width: min(30rem, calc(100% - 2rem));
+        max-height: calc(100% - 2rem);
+        padding: clamp(1.15rem, 4vw, 2rem);
+        border: 1px solid var(--rule);
+        border-radius: var(--r);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .project-dialog::backdrop {
+        background: rgba(13, 19, 36, 0.68);
+      }
+      .project-dialog h2 {
+        margin: 0 0 0.65rem;
+        padding-right: 2.75rem;
+      }
+      .project-dialog p {
+        color: var(--muted);
+      }
+      .project-dialog .btn {
+        font-family: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .project-dialog form {
+        position: absolute;
+        inset: 0.75rem 0.75rem auto auto;
+      }
+      .project-dialog .close-project {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        font: 1.75rem/1 var(--body);
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        cursor: pointer;
       }
       :root[data-theme="dark"] .btn.main {
         color: #0d1324;
@@ -452,52 +509,41 @@
       <div class="wrap">
         <section class="hero" id="top">
           <div>
-            <h1 data-in style="--i: 0">
-              I build APIs and AI tools people can check.
-            </h1>
+            <h1 data-in style="--i: 0">I’m Youssef Mazini.</h1>
             <p class="lede" data-in style="--i: 1">
-              I’m Youssef Mazini. I completed the 1337 Common Core and build
-              backend systems in Python and TypeScript. For InsightFlow, I built
-              the NestJS gateway and FastAPI analysis service that help teams
-              research customer concerns and trace AI answers back to original
-              Reddit comments.
+              I build backend APIs and AI tools with Python and TypeScript.
+              Working with <strong>100+ freelance clients</strong> in digital marketing and
+              automation taught me to ask what people need before writing code.
+              At 1337, I brought that approach to InsightFlow, where teams can
+              trace AI answers back to customer comments.
             </p>
             <p class="status" data-in style="--i: 2">
-              Open to backend and applied AI internships in Morocco or remote.
+              Seeking a 4–6 month backend or applied AI internship in Morocco or remotely from Morocco.
             </p>
             <div class="btns" data-in style="--i: 3">
-              <a class="btn main" href="#projects">See selected projects</a
-              ><a class="btn" href="mailto:thejoceph@gmail.com">Email me</a>
+              <a class="btn main" id="explore-projects" href="#projects">See selected projects</a
+              ><a class="btn" href="mailto:thejoceph@gmail.com?subject=Internship%20opportunity">Email me about an internship</a>
             </div>
           </div>
           <ul class="proof" data-in style="--i: 4">
             <li>
               <b
-                ><a href="https://github.com/yomazini/ft_transcendence/"
-                  >InsightFlow on GitHub</a
+                ><a href="#p-insightflow" data-project-popup aria-haspopup="dialog"
+                  >InsightFlow</a
                 ></b
               >
               <span
-                >NestJS job validation, FastAPI retrieval and answers with
-                source comments.</span
+                >Turns Reddit feedback into shared research and AI answers with sources.</span
               >
             </li>
             <li>
               <b
-                ><a href="https://github.com/yomazini/42cursus-fork-webserv"
-                  >Webserv on GitHub</a
+                ><a href="#p-webserv" data-project-popup aria-haspopup="dialog"
+                  >Webserv</a
                 ></b
               >
               <span
-                >C++98 HTTP routing, file uploads and CGI child processes with
-                timeouts.</span
-              >
-            </li>
-            <li>
-              <b>Freelance automation</b
-              ><span
-                >Python data collection and client workflows. Served 100+
-                freelance clients.</span
+                >A C++98 web server with Nginx-style configuration and non-blocking I/O.</span
               >
             </li>
           </ul>
@@ -520,7 +566,7 @@
             <div>
               <dt>AI</dt>
               <dd>
-                RAG, embeddings, OpenRouter, ReAct agents, BM25 and reranking,
+                RAG, embeddings, OpenRouter, LLM tool calling, BM25 and reranking,
                 VADER
               </dd>
             </div>
@@ -553,7 +599,7 @@
                 aria-controls="p-insightflow"
                 aria-selected="true"
               >
-                <b>InsightFlow</b><span>Reddit research SaaS, team of 5</span>
+                <b>InsightFlow</b><span>Shared customer research from Reddit</span>
               </button>
               <button
                 role="tab"
@@ -604,16 +650,29 @@
                 aria-labelledby="tab-insightflow"
               >
                 <h3>InsightFlow</h3>
-                <p class="meta">
-                  ft_transcendence, team of 5, 2026. I built the gateway service
-                  (NestJS) and the analysis service (FastAPI).
+                <p class="project-summary">
+                  What makes customers switch products? A founder can start
+                  with a competitor, a keyword or a Reddit thread. InsightFlow
+                  gathers the feedback into one research job. Ask a follow-up
+                  question and open the original comments behind the answer.
                 </p>
                 <p>
-                  InsightFlow helps founders and small teams find recurring
-                  customer concerns in Reddit discussions. Users can inspect
-                  sentiment and SWOT reports, ask follow-up questions and open
-                  the original comments behind each answer.
+                  Founders and product teams can review the same findings in a
+                  shared workspace, compare recurring concerns, and turn the
+                  evidence into a SWOT analysis or Blue Ocean Strategy Canvas.
+                  It gives small teams a first pass they can do in-house before
+                  spending time and budget on outside research or consulting.
                 </p>
+                <p class="meta">
+                  My work on this five-person 1337 project focused on the NestJS
+                  gateway and FastAPI analysis service.
+                </p>
+                <aside class="project-evidence" aria-label="Illustrative InsightFlow answer and source">
+                  <strong>Example with fictional feedback</strong>
+                  <p>Ask: “What problem do customers report after placing an order?”</p>
+                  <p>Answer: “Customers report missed delivery windows and no useful update.”</p>
+                  <p>Source comment: “My order missed its delivery window by two days.”</p>
+                </aside>
                 <ul>
                   <li>
                     Validated research-job inputs in the NestJS gateway. In
@@ -635,13 +694,10 @@
                   Built with NestJS, FastAPI, PostgreSQL, Redis, BullMQ, Docker
                   Compose and Nginx.
                 </p>
-                <ul class="links">
-                  <li>
-                    <a href="https://github.com/yomazini/ft_transcendence/"
-                      >View InsightFlow source on GitHub</a
-                    >
-                  </li>
-                </ul>
+                <div class="btns project-actions">
+                  <a class="btn main" href="https://github.com/yomazini/ft_transcendence/" target="_blank" rel="noopener">GitHub codebase</a>
+                  <a class="btn" href="https://www.linkedin.com/in/youssef-mazini/" target="_blank" rel="noopener">LinkedIn updates</a>
+                </div>
               </article>
               <article
                 role="tabpanel"
@@ -650,36 +706,35 @@
                 hidden
               >
                 <h3>Webserv</h3>
+                <p class="project-summary">
+                  One server can host several sites. Webserv is a C++98 HTTP/1.1
+                  server built from raw sockets, with Nginx-style configuration
+                  for virtual hosts and routes. It serves pages, accepts uploads
+                  and runs CGI scripts. A non-blocking Linux epoll loop lets it
+                  keep handling connections while a request waits on I/O.
+                </p>
                 <p class="meta">
                   Team project, April to June 2026. I built routing, POST
                   uploads, CGI execution and the response builder.
                 </p>
-                <p>
-                  An HTTP/1.1 web server written from scratch in C++98, with an
-                  nginx-style configuration file.
-                </p>
                 <ul>
                   <li>
-                    One non-blocking epoll loop, virtual hosts, static files,
-                    DELETE, chunked decoding, autoindex, redirects and
-                    keep-alive.
+                    Supports GET, POST and DELETE, persistent connections,
+                    chunked request bodies, directory listings and redirects.
                   </li>
                   <li>
-                    CGI through fork and execve (PHP and Python), non-blocking,
-                    with a 5 second timeout.
+                    Runs PHP and Python CGI in child processes, with a
+                    five-second timeout for a script that stalls.
                   </li>
                   <li>
                     Request validation with 400, 411, 413, 414, 501 and 505
                     responses.
                   </li>
                 </ul>
-                <ul class="links">
-                  <li>
-                    <a href="https://github.com/yomazini/42cursus-fork-webserv"
-                      >Source on GitHub</a
-                    >
-                  </li>
-                </ul>
+                <div class="btns project-actions">
+                  <a class="btn main" href="https://lnkd.in/p/eqcWXWf8" target="_blank" rel="noopener">Watch LinkedIn demo</a>
+                  <a class="btn" href="https://github.com/yomazini/42cursus-fork-webserv" target="_blank" rel="noopener">GitHub codebase</a>
+                </div>
               </article>
               <article
                 role="tabpanel"
@@ -690,9 +745,9 @@
                 <h3>Coding agent and RAG search engine</h3>
                 <ul>
                   <li>
-                    <b>py-coding-agent</b>: a ReAct coding agent with tool
-                    calling, sandboxed file operations and a test loop. It is my
-                    Boot.dev “Build an AI Agent in Python” project.
+                    <b>py-coding-agent</b> is my Boot.dev Python agent project.
+                    The model can request tools, read their results and decide
+                    what to do next in a bounded loop.
                   </li>
                   <li>
                     <b>py-rag-search-engine</b>: BM25 and dense retrieval
@@ -811,13 +866,14 @@
               </article>
             </div>
           </div>
+          <p><a href="#repos">See more projects and repositories</a></p>
         </section>
 
         <section class="block" id="experience">
           <h2>Experience</h2>
           <ol class="tl">
             <li>
-              <time>Oct 2024 to now</time>
+              <time datetime="2024-10">Started Oct 2024</time>
               <div>
                 <h3>1337 School (42 Network), Morocco</h3>
                 <p>
@@ -849,6 +905,10 @@
                 </p>
               </div>
             </li>
+            <li>
+              <time datetime="2020">2020</time>
+              <div><h3>Baccalaureate in Physical Sciences, Morocco</h3></div>
+            </li>
           </ol>
         </section>
 
@@ -868,11 +928,11 @@
               CloudWatch and CloudTrail, KMS encryption, Route 53, and
               disaster-recovery strategies.
             </p>
-            <p>
-              Docker runs through Inception and the Boot.dev Docker course. My
-              introductory Kubernetes coursework includes Boot.dev. See the
-              K8s-RedOcean-Platform repo. CI/CD comes from GitHub Actions.
-            </p>
+            <ul class="ledger">
+              <li><strong>Docker Compose.</strong> See the <a href="https://github.com/yomazini/42cursus-inception">Inception deployment</a> and the completed <a href="https://www.boot.dev/courses/learn-docker">Boot.dev Docker course</a>.</li>
+              <li><strong>Kubernetes fundamentals.</strong> See the <a href="https://www.boot.dev/certificates/5cdc099b-d963-47ba-8c7c-5a1a64ccb3de">Boot.dev certificate</a> and <a href="https://github.com/yomazini/K8s-RedOcean-Platform">K8s-RedOcean-Platform deployment lab</a>.</li>
+              <li><strong>CI/CD.</strong> See the <a href="https://www.boot.dev/certificates/06d403de-d5c7-428e-8574-e1d36c2925da">GitHub Actions, Docker and TypeScript certificate</a> and the <a href="https://github.com/yomazini/learn-cicd-typescript-starter">course repository</a>.</li>
+            </ul>
           </div>
         </section>
 
@@ -902,44 +962,14 @@
                 </li>
                 <li>
                   <a
-                    href="https://www.boot.dev/certificates/01b224a4-7ea8-4cd4-94d0-9b4e60f220e8"
-                    >Data Structures and Algorithms in Python</a
-                  >
-                </li>
-                <li>
-                  <a
                     href="https://www.boot.dev/certificates/b37b4e0e-2151-4c72-9ef3-c495541755f1"
                     >HTTP Servers in TypeScript</a
                   >
                 </li>
                 <li>
                   <a
-                    href="https://www.boot.dev/certificates/10df7e3d-378e-409b-9207-8ac2952ae3f1"
-                    >HTTP Clients in TypeScript</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.boot.dev/certificates/112e58f8-2952-408a-909d-a1edff344b91"
-                    >Web Security in TypeScript</a
-                  >
-                </li>
-                <li>
-                  <a
                     href="https://www.boot.dev/certificates/b77faf20-b50d-461c-a169-32c55fa6324c"
                     >SQL</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.boot.dev/certificates/5cdc099b-d963-47ba-8c7c-5a1a64ccb3de"
-                    >Kubernetes</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.boot.dev/certificates/bdb857d5-6027-47e6-b81c-6a2d10e0a321"
-                    >File Servers and CDNs with S3 and CloudFront</a
                   >
                 </li>
               </ul>
@@ -977,77 +1007,17 @@
         </section>
 
         <section class="block repos" id="repos">
-          <h2>All repositories</h2>
+          <h2>Project repositories</h2>
           <div>
-            <p>
-              <b>AI and automation:</b>
-              <a href="https://github.com/yomazini/py-coding-agent"
-                >py-coding-agent</a
-              >,
-              <a href="https://github.com/yomazini/py-rag-search-engine"
-                >py-rag-search-engine</a
-              >,
-              <a href="https://github.com/yomazini/ScriptFlow">ScriptFlow</a>,
-              <a href="https://github.com/yomazini/VidMind">VidMind</a>,
-              <a href="https://github.com/yomazini/K8s-RedOcean-Platform"
-                >K8s-RedOcean-Platform</a
-              >
-            </p>
-            <p>
-              <b>Systems in C and C++:</b>
-              <a href="https://github.com/yomazini/42cursus-libft">libft</a>,
-              <a href="https://github.com/yomazini/42Cursus-get_next_line"
-                >get_next_line</a
-              >,
-              <a href="https://github.com/yomazini/42cursus-ft_printf"
-                >ft_printf</a
-              >,
-              <a href="https://github.com/yomazini/42cursus-push_swap"
-                >push_swap</a
-              >, <a href="https://github.com/yomazini/42cursus-Pipex">Pipex</a>,
-              <a href="https://github.com/yomazini/42cursus-minishell"
-                >minishell</a
-              >, <a href="https://github.com/yomazini/42cursus-Cub3D">Cub3D</a>,
-              <a href="https://github.com/yomazini/42cursus-Dinnig-Philosophers"
-                >Philosophers</a
-              >,
-              <a href="https://github.com/yomazini/42Cursus-so_long">so_long</a
-              >,
-              <a href="https://github.com/yomazini/42cursus-fork-webserv"
-                >webserv</a
-              >,
-              <a href="https://github.com/yomazini/42cursus-cpp-modules"
-                >cpp-modules</a
-              >
-            </p>
-            <p>
-              <b>DevOps and Linux:</b>
-              <a href="https://github.com/yomazini/42cursus-inception"
-                >inception</a
-              >,
-              <a href="https://github.com/yomazini/42cursus-Born2BeRoot"
-                >Born2BeRoot</a
-              >, <a href="https://github.com/yomazini/dotfiles">dotfiles</a>,
-              <a href="https://github.com/yomazini/42BleachClean"
-                >42BleachClean</a
-              >,
-              <a
-                href="https://github.com/yomazini/learn-cicd-typescript-starter"
-                >learn-cicd-typescript-starter</a
-              >
-            </p>
-            <p>
-              <b>Guides and notes:</b>
-              <a href="https://github.com/yomazini/42cursus-Netpractice"
-                >Netpractice</a
-              >,
-              <a href="https://github.com/yomazini/System-Desing-Guide"
-                >System-Desing-Guide</a
-              >,
-              <a href="https://github.com/yomazini/Mathematical-Thinking"
-                >Mathematical-Thinking</a
-              >
-            </p>
+            <ol class="ledger">
+              <li><a href="https://github.com/yomazini/ft_transcendence/">InsightFlow</a> — Customer research with NestJS, FastAPI and cited AI answers.</li>
+              <li><a href="https://github.com/yomazini/42cursus-fork-webserv">Webserv</a> — HTTP/1.1 and non-blocking I/O in C++98.</li>
+              <li><a href="https://github.com/yomazini/py-rag-search-engine">Python RAG Search Engine</a> — Hybrid retrieval and a labeled-query benchmark.</li>
+              <li><a href="https://github.com/yomazini/42cursus-inception">Inception</a> — Multi-service deployment with Docker Compose.</li>
+              <li><a href="https://github.com/yomazini/py-coding-agent">Python Coding Agent</a> — A bounded LLM tool-calling loop.</li>
+              <li><a href="https://github.com/yomazini/42cursus-minishell">Minishell</a> — Unix processes, pipes and redirection in C.</li>
+            </ol>
+            <p><a class="btn" href="https://github.com/yomazini?tab=repositories">Browse all GitHub repositories</a></p>
           </div>
         </section>
 
@@ -1056,7 +1026,7 @@
           <div>
             <p>
               I’m looking for a backend or applied AI internship in Morocco or
-              remote. Email is the best way to reach me.
+              remote from Morocco. Email me about the role and your team.
             </p>
             <dl class="tools">
               <div>
@@ -1100,6 +1070,13 @@
     <footer>
       <div class="wrap">Hand-written HTML and CSS, hosted on GitHub Pages.</div>
     </footer>
+
+    <dialog class="project-dialog" id="project-preview" aria-labelledby="project-preview-title" aria-describedby="project-preview-description">
+      <form method="dialog"><button class="close-project" aria-label="Close project popup">×</button></form>
+      <h2 id="project-preview-title"></h2>
+      <p id="project-preview-description"></p>
+      <div class="btns" id="project-preview-links"></div>
+    </dialog>
 
     <script>
       (function () {
@@ -1156,12 +1133,38 @@
             }
           });
         });
-        var s = tabs
-          .map(function (t) {
-            return t.id;
-          })
-          .indexOf("tab-" + location.hash.slice(1));
-        pick(s >= 0 ? s : 0);
+        function pickFromHash() {
+          const anchor = location.hash.slice(1);
+          const match = tabs.findIndex((tab, index) => panels[index].id === anchor || tab.id === "tab-" + anchor);
+          if (match < 0) return;
+          pick(match);
+          panels[match].scrollIntoView({block: "start"});
+        }
+        pick(0);
+        addEventListener("hashchange", pickFromHash);
+        pickFromHash();
+        document.getElementById("explore-projects").addEventListener("click", (event) => {
+          if (location.protocol === "about:") {
+            event.preventDefault();
+            document.getElementById("projects").scrollIntoView({block: "start"});
+          }
+        });
+
+        const preview = document.getElementById("project-preview");
+        const previewLinks = document.getElementById("project-preview-links");
+        for (const link of document.querySelectorAll("[data-project-popup]")) {
+          link.addEventListener("click", (event) => {
+            if (typeof preview.showModal !== "function" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const panel = document.getElementById(link.hash.slice(1));
+            document.getElementById("project-preview-title").textContent = panel.querySelector("h3").textContent;
+            document.getElementById("project-preview-description").textContent = panel.querySelector(".project-summary").textContent;
+            const actions = Array.from(panel.querySelectorAll(".project-actions a"), action => action.cloneNode(true));
+            previewLinks.replaceChildren(...actions);
+            preview.showModal();
+            actions[0].focus();
+          });
+        }
       })();
     </script>
   </body>
